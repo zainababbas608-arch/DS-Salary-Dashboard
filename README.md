@@ -29,6 +29,16 @@ location, education level, work setting, industry, and skills — plus a
 | `global_ai_tech_salaries_2020_2025.csv` | 12,000 | education_level, industry, primary_skills |
 | `global_ai_jobs.csv` | 90,000 | education_level, industry, experience_years, job scores |
 
+## Getting the data
+
+The source CSVs are not stored in git (about 30 MB raw, 60 MB processed).
+
+- **To run the dashboard:** nothing to download. It reads
+  `data/processed/salary_model_ready.csv.gz`, which is committed.
+- **To rerun preprocessing:** download the five source files listed above
+  (public Kaggle salary datasets) into `data/raw/` with the same file names,
+  then run `notebooks/preprocessing.ipynb` to regenerate `data/processed/`.
+
 ## Dashboard
 
 `streamlit_app.py` runs an interactive web app with real model predictions:
@@ -101,3 +111,7 @@ Set `SAMPLE_RATIO=0.1` to train on 10% of data for faster iteration.
 - Add SHAP (or similar) explainability for individual predictions
 - Retrain periodically as new salary-year data becomes available
 - Add cross-filtering between charts (click one chart to filter others)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

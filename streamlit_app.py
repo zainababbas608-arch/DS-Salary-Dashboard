@@ -23,7 +23,11 @@ PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
 # ===========================================================
 @st.cache_data
 def load_data():
-    df = pd.read_csv(os.path.join(PROCESSED_DIR, "salary_model_ready.csv"), low_memory=False)
+    # The repo ships a gzipped copy; notebooks/preprocessing.ipynb regenerates the plain CSV.
+    path = os.path.join(PROCESSED_DIR, "salary_model_ready.csv")
+    if not os.path.exists(path):
+        path += ".gz"
+    df = pd.read_csv(path, low_memory=False)
     return df
 
 @st.cache_resource
